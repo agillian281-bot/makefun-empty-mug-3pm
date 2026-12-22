@@ -1,19 +1,14 @@
-"""Entry for make.fun bounty: Empty Mug, 3 PM: One Text, 160 Characters.
+from pathlib import Path
 
-The brief asks for one text of at most 160 characters, written in the
-voice of the empty mug itself at 3 p.m. on a workday.
-"""
-
-ENTRY = (
-    "3 p.m. Empty since the standup, and you keep lifting me like hope "
-    "is a beverage. Refill me before I start rattling every time you "
-    "sigh at that spreadsheet."
-)
+ENTRY = "3:07 p.m. You've checked me four times since the coffee ran out at lunch. I'm a mug, not a meeting invite — refill me or stop picking me up."
 
 
 def main() -> None:
-    assert len(ENTRY) <= 160, f"entry is {len(ENTRY)} characters, over the 160 limit"
-    assert "\n" not in ENTRY, "entry must be a single text"
+    assert 1 <= len(ENTRY) <= 160, f"entry must be 1-160 characters, got {len(ENTRY)}"
+    assert "\n" not in ENTRY, "entry must be a single line"
+    output = Path("/output/entry.txt")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(ENTRY, encoding="utf-8")
     print(ENTRY)
 
 
